@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>For Adaèze 💝</title>
+<link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(180deg,#fff5f5,#ffecec);
+    font-family:'Indie Flower',cursive;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:16px;
+    overflow-x:hidden;
+    transition:.4s;
+}
+
+body.dark{
+    background:linear-gradient(180deg,#0f0f14,#1a1a24);
+}
+
+.container{
+    width:100%;
+    max-width:480px;
+    background:#ffebee;
+    padding:22px;
+    border-radius:22px;
+    border:3px solid #ff6b81;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(255,107,129,.35);
+    transition:.4s;
+}
+
+body.dark .container{background:#1f1f2e}
+
+.header_text{font-size:32px;color:#ff6b81;margin-bottom:8px}
+.subheader{font-size:18px;color:#ff4757;margin-bottom:18px;font-style:italic}
+
+body.dark .header_text,
+body.dark .subheader{color:#ff9fb3}
+
+.countdown-container{
+    background:rgba(255,107,129,.12);
+    padding:14px;
+    border-radius:14px;
+    border:2px dashed #ff6b81;
+    margin-bottom:18px;
+}
+
+#countdown-timer{
+    font-size:26px;
+    font-weight:bold;
+    color:#ff3838;
+}
+
+.countdown-message{font-size:15px;color:#666;margin-top:6px}
+
+.gif_container img{
+    width:100%;
+    border-radius:14px;
+    border:2px solid #ff6b81;
+    margin:18px 0;
+}
+
+.buttons{
+    display:flex;
+    gap:14px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.btn{
+    flex:1;
+    min-width:120px;
+    padding:16px;
+    font-size:22px;
+    border:none;
+    border-radius:16px;
+    background:#ff6b81;
+    color:white;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#noButton{background:#ff4757}
+.btn:active{transform:scale(.96)}
+
+.response{
+    display:none;
+    margin-top:20px;
+}
+
+.music-btn,
+.dark-btn{
+    position:fixed;
+    width:54px;
+    height:54px;
+    border-radius:50%;
+    border:none;
+    background:#ff6b81;
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+    box-shadow:0 6px 18px rgba(0,0,0,.25);
+    z-index:1000;
+}
+
+.music-btn{bottom:18px;right:18px}
+.dark-btn{bottom:18px;left:18px}
+
+.heart{
+    position:fixed;
+    width:18px;
+    height:18px;
+    background:#ff6b81;
+    border-radius:50%;
+    pointer-events:none;
+    animation:floatUp 4s ease-out forwards;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(0);opacity:1}
+    to{transform:translateY(-100vh);opacity:0}
+}
+
+.popup{
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#ff6b81;
+    color:white;
+    padding:14px 24px;
+    border-radius:16px;
+    box-shadow:0 8px 25px rgba(255,107,129,.4);
+    display:none;
+    z-index:2000;
+}
+</style>
+</head>
+
+<body>
+
+<div class="popup" id="popup"></div>
+
+<div class="container">
+    <h1 class="header_text">Adaèze, Will You Go Out With Me? 💝</h1>
+    <div class="subheader">My Queen, My Heart 👑</div>
+
+    <div class="countdown-container">
+        <div id="countdown-timer">Counting down… 💕</div>
+        <div class="countdown-message">Counting down to Valentine’s Day 💘</div>
+    </div>
+
+    <!-- MAIN GIF (same as chai) -->
+    <div class="gif_container">
+        <img src="https://media.tenor.com/efbi1EpFlVUAAAAi/bugcat-capoo.gif">
+    </div>
+
+    <div class="buttons">
+        <button class="btn" id="yesBtn">YES! 💖</button>
+        <button class="btn" id="noButton">No</button>
+    </div>
+
+    <!-- NO RESPONSE -->
+    <div class="response" id="noResponse">
+        <p style="font-size:20px;color:#ff4757;margin-top:16px">Are you sure? 😅</p>
+        <div class="gif_container">
+            <img src="https://media.tenor.com/YTw87WdiaasAAAAi/tkthao219-capoo.gif">
+        </div>
+        <div class="buttons">
+            <button class="btn" id="yesAfterNo">Okay yes 💕</button>
+            <button class="btn" id="reallyNo">Really no</button>
+        </div>
+    </div>
+
+    <!-- REALLY NO RESPONSE -->
+    <div class="response" id="reallyNoResponse">
+        <p style="font-size:20px;color:#ff4757;margin-top:16px">
+            I know you meant yes anyway 😉
+        </p>
+        <div class="gif_container">
+            <img src="https://media.tenor.com/YTw87WdiaasAAAAi/tkthao219-capoo.gif">
+        </div>
+        <button class="btn" id="finalYes">Okay okay YES 💝</button>
+    </div>
+
+    <!-- YES RESPONSE -->
+    <div class="response" id="yesResponse">
+        <div class="gif_container">
+            <img src="https://media.tenor.com/YTw87WdiaasAAAAi/tkthao219-capoo.gif">
+        </div>
+    </div>
+</div>
+
+<button class="music-btn" id="musicBtn">🎵</button>
+<button class="dark-btn" id="darkBtn">🌙</button>
+
+<audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4c3a0e1a4c.mp3">
+</audio>
+
+<script>
+// 🎯 Valentine date
+function getNextFeb14(){
+    const now=new Date();
+    let y=now.getFullYear();
+    let d=new Date(y,1,14);
+    if(now>d) d=new Date(y+1,1,14);
+    return d;
+}
+const TARGET_DATE=getNextFeb14();
+const timer=document.getElementById("countdown-timer");
+
+function updateCountdown(){
+    const diff=TARGET_DATE-new Date();
+    if(diff<=0){timer.textContent="It’s Valentine’s Day! 🎉";return;}
+    const d=Math.floor(diff/86400000);
+    const h=Math.floor(diff%86400000/3600000);
+    const m=Math.floor(diff%3600000/60000);
+    timer.textContent=`${d}d ${h}h ${m}m`;
+}
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+// 💕 Hearts
+function hearts(n=30){
+    for(let i=0;i<n;i++){
+        const h=document.createElement("div");
+        h.className="heart";
+        h.style.left=Math.random()*100+"%";
+        h.style.bottom="0";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),5000);
+    }
+}
+
+// 💬 Popup
+const popup=document.getElementById("popup");
+function show(msg){
+    popup.textContent=msg;
+    popup.style.display="block";
+    setTimeout(()=>popup.style.display="none",3000);
+}
+
+// Buttons
+yesBtn.onclick=()=>{
+    yesResponse.style.display="block";
+    noResponse.style.display="none";
+    reallyNoResponse.style.display="none";
+    hearts(40);
+    show("You just made me the happiest person alive 💖");
+}
+
+noButton.onclick=()=>{
+    noResponse.style.display="block";
+}
+
+yesAfterNo.onclick=()=>{
+    noResponse.style.display="none";
+    yesResponse.style.display="block";
+    hearts(30);
+    show("I knew it 💕");
+}
+
+reallyNo.onclick=()=>{
+    reallyNoResponse.style.display="block";
+}
+
+finalYes.onclick=()=>{
+    reallyNoResponse.style.display="none";
+    yesResponse.style.display="block";
+    hearts(50);
+    show("Best decision ever 💝");
+}
+
+// 🎵 Music
+const music=document.getElementById("bgMusic");
+const musicBtn=document.getElementById("musicBtn");
+music.volume=.25;
+let playing=false;
+
+musicBtn.onclick=()=>{
+    playing?music.pause():music.play();
+    musicBtn.textContent=playing?"🎵":"🔊";
+    playing=!playing;
+};
+
+// 🌙 Dark mode
+darkBtn.onclick=()=>{
+    document.body.classList.toggle("dark");
+    darkBtn.textContent=document.body.classList.contains("dark")?"☀️":"🌙";
+};
+</script>
+
+</body>
+</html>
